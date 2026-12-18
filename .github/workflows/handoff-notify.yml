@@ -1,0 +1,28 @@
+name: handoff-notify
+on:
+  push:
+    branches: [main]
+    paths: ["Handoffs/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: handoff-notify-${{ github.sha }}
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Parse handoffs and notify
+        env:
+          HANDOFF_WEBHOOK_URL: ${{ secrets.HANDOFF_WEBHOOK_URL }}
+          HANDOFF_WEBHOOK_SECRET: ${{ secrets.HANDOFF_WEBHOOK_SECRET }}
+          HANDOFF_SIGNATURE_HEADER: ${{ vars.HANDOFF_SIGNATURE_HEADER }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+          SERVER: ${{ github.server_url }}
+        run: python3 .github/scripts/handoff_notify.py

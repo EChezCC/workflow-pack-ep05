@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local development only. Never commit .dev.vars.
+# In production, set each of these with: npx wrangler secret put <NAME>
+GITHUB_TOKEN=<your-github-token-limited-to-the-vault-repo>
+OAUTH_CLIENT_ID=<your-oauth-client-id>
+OAUTH_CLIENT_SECRET=<your-oauth-client-secret>
+OWNER_PASSPHRASE=<your-owner-passphrase>
+TOKEN_SIGNING_SECRET=<your-random-token-signing-secret>
