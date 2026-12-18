@@ -87,6 +87,9 @@ const repoFiles = new Map([
 
 let injectConflictOnce = true;
 
+// Unique blob SHAs for files written by the mock, so two writes in the same millisecond never share a SHA.
+let mockShaCounter = 0;
+
 globalThis.fetch = async (input, init = {}) => {
   const url = typeof input === "string" ? input : input.url;
   const method = (init.method || "GET").toUpperCase();
@@ -141,7 +144,7 @@ globalThis.fetch = async (input, init = {}) => {
         if (existing) {
           return new Response(JSON.stringify({ message: "Invalid request. sha wasn't supplied." }), { status: 422 });
         }
-        const newSha = "sha-created-" + Date.now();
+        const newSha = "sha-created-" + ++mockShaCounter;
         repoFiles.set(path, { sha: newSha, type: "file", content: base64ToUtf8(body.content) });
         return new Response(JSON.stringify({ commit: { sha: "commit-create-1" }, content: { sha: newSha } }), { status: 201 });
       } else {
@@ -156,7 +159,7 @@ globalThis.fetch = async (input, init = {}) => {
         if (body.sha !== existing.sha) {
           return new Response(JSON.stringify({ message: "Conflict" }), { status: 409 });
         }
-        const newSha = "sha-updated-" + Date.now();
+        const newSha = "sha-updated-" + ++mockShaCounter;
         repoFiles.set(path, { sha: newSha, type: "file", content: base64ToUtf8(body.content) });
         return new Response(JSON.stringify({ commit: { sha: "commit-update-1" }, content: { sha: newSha } }), { status: 200 });
       }
