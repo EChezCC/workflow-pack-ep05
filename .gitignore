@@ -1,0 +1,18 @@
+# Secrets and local config
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+credentials
+credentials.*
+*.pem
+*.key
+
+# Cloudflare / Node build artifacts
+.wrangler/
+node_modules/
+
+# OS files
+.DS_Store
+._*
