@@ -1,0 +1,13 @@
+name = "gemini-vault-handoff-mcp"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+workers_dev = true
+
+[vars]
+GITHUB_OWNER = "<your-github-owner>"
+GITHUB_REPO = "<your-vault-repo>"
+GITHUB_BRANCH = "main"
+
+[[kv_namespaces]]
+binding = "OAUTH_KV"
+id = "<your-kv-namespace-id>"
